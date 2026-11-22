@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Orario delle classi del corso serale dell'Istituto Marconi.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Orario Marconi · Serale</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">M</div>
+    <div><div class="brand-name">ORARIO MARCONI</div><div class="brand-sub">CORSO SERALE</div></div>
+    <button id="installBtn" class="install-btn" hidden>Installa app</button>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">ISTITUTO MARCONI · VERONA</p>
+      <h1>Il tuo orario,<br><span>sempre a portata di mano.</span></h1>
+      <p class="muted">Consulta le lezioni, i docenti e l'ora in corso.</p>
+    </section>
+
+    <section class="panel controls">
+      <label for="classSelect">Classe</label>
+      <select id="classSelect">
+        <option value="3SI">3SI</option>
+        <option value="4SI">4SI</option>
+        <option value="5SI">5SI</option>
+      </select>
+      <div class="day-tabs" id="dayTabs" aria-label="Giorno della settimana"></div>
+    </section>
+
+    <section id="currentPanel" class="current-panel">
+      <div class="current-top"><span class="live-dot"></span><span id="currentLabel">ORARIO DEL GIORNO</span><span id="clock"></span></div>
+      <div id="currentContent" class="current-content"></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">PROGRAMMA SETTIMANALE</p><h2 id="dayTitle">Lunedì</h2></div>
+      <span id="yearLabel" class="year-pill"></span>
+    </section>
+    <section id="timetable" class="timetable"></section>
+
+    <section class="panel search-panel">
+      <div><p class="eyebrow">CERCA NELLE LEZIONI</p><h2>Trova un docente</h2></div>
+      <label class="sr-only" for="teacherSearch">Nome docente</label>
+      <input id="teacherSearch" type="search" placeholder="Scrivi il cognome o il nome…">
+      <div id="teacherResults" class="teacher-results"><p class="muted small">Cerca un docente per vedere giorni e ore in cui insegna nella classe selezionata.</p></div>
+    </section>
+
+    <footer><p>Orario del corso serale · Dati riferiti all'anno scolastico indicato.</p><p class="small muted">Verifica sempre eventuali comunicazioni ufficiali della scuola.</p></footer>
+  </main>
+  <script src="orari/2026-2027.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
