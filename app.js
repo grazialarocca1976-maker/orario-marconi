@@ -8,10 +8,13 @@ const dayTitle = document.getElementById('dayTitle');
 const currentContent = document.getElementById('currentContent');
 const currentLabel = document.getElementById('currentLabel');
 const clockEl = document.getElementById('clock');
-const teacherSearch = document.getElementById('teacherSearch');
-const teacherResults = document.getElementById('teacherResults');
 let selectedDay = todayKey();
 let deferredInstall = null;
+const CLASS_KEY = 'orario-marconi-classe';
+const requestedClass = new URLSearchParams(location.search).get('classe');
+const savedClass = localStorage.getItem(CLASS_KEY);
+if (requestedClass && data.classes[requestedClass]) { classSelect.value = requestedClass; localStorage.setItem(CLASS_KEY, requestedClass); }
+else if (savedClass && data.classes[savedClass]) { classSelect.value = savedClass; }
 
 function todayKey(){ const n=new Date().getDay(); return n===0?'lun':days[n-1]; }
 function timeToMinutes(t){const [h,m]=t.split(':').map(Number);return h*60+m;}
@@ -43,7 +46,6 @@ function render(){
     timetable.appendChild(el);
   });
   renderCurrent();
-  searchTeacher();
 }
 function subjectIconKey(subject){
   const s=String(subject||'').toUpperCase();
@@ -65,7 +67,7 @@ function renderCurrent(){
   const today=days[now.getDay()-1]; const currentDay=(now.getDay()>=1&&now.getDay()<=5);
   const list=(selectedClass().lessons[selectedDay]||[]);
   const active=data.periods.find(p=>mins>=timeToMinutes(p.start)&&mins<timeToMinutes(p.end));
-  document.querySelectorAll('.lesson').forEach(x=>x.classList.toggle('now',!!(active&&Number(x.dataset.period)===active.number)));
+  document.querySelectorAll('.lesson').forEach(x=>x.classList.toggle('now',!!(currentDay&&today===selectedDay&&active&&Number(x.dataset.period)===active.number)));
   if(currentDay&&today===selectedDay&&active){
     const lesson=list.find(l=>l.period===active.number);
     currentLabel.textContent='LEZIONE IN CORSO';
@@ -75,24 +77,54 @@ function renderCurrent(){
     currentContent.innerHTML='<div class="current-title">'+(selectedDay===today?'Nessuna lezione in questo momento':'Consulta le lezioni')+'</div><div class="current-sub">'+(selectedDay===today?'Controlla il programma qui sotto.':'Seleziona il giorno per vedere le lezioni.')+'</div>';
   }
 }
-function searchTeacher(){
-  const q=teacherSearch.value.trim().toLocaleLowerCase('it');
-  teacherResults.innerHTML='';
-  if(!q){teacherResults.innerHTML='<p class="muted small">Cerca un docente per vedere giorni e ore in cui insegna nella classe selezionata.</p>';return;}
-  const hits=[];
-  Object.entries(selectedClass().lessons||{}).forEach(([day,ls])=>ls.forEach(l=>{
-    const p=periodByNumber(l.period);const names=[l.teacher,l.itp].filter(Boolean);
-    names.forEach(name=>{if(name.toLocaleLowerCase('it').includes(q))hits.push({name,day,period:l.period,subject:l.subject,start:p.start,end:p.end});});
-  }));
-  if(!hits.length){teacherResults.innerHTML='<p class="muted small">Nessuna lezione trovata per questa ricerca.</p>';return;}
-  hits.sort((a,b)=>days.indexOf(a.day)-days.indexOf(b.day)||a.period-b.period);
-  hits.forEach(h=>{const el=document.createElement('div');el.className='teacher-hit';el.innerHTML=`<strong>${escapeHtml(h.name)}</strong> · ${dayNames[days.indexOf(h.day)]}, ${h.period}ª ora (${h.start}–${h.end})<br><span class="muted">${escapeHtml(h.subject)}</span>`;teacherResults.appendChild(el);});
-}
 function updateClock(){clockEl.textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});if(!selectedClass().notAvailable)renderCurrent();}
-classSelect.addEventListener('change',()=>{teacherSearch.value='';render();});
-teacherSearch.addEventListener('input',searchTeacher);
+classSelect.addEventListener('change',()=>{localStorage.setItem(CLASS_KEY,classSelect.value);render();history.replaceState(null,'',`orari.html?classe=${encodeURIComponent(classSelect.value)}`);});
 if(!days.includes(selectedDay))selectedDay='lun';
 render();updateClock();setInterval(updateClock,30000);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').hidden=false;});
-document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').hidden=true;});
+const installButton=document.getElementById('installBtn');if(installButton)installButton.addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;installButton.hidden=true;});
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+
+const shareButton=document.getElementById('shareTimetable');
+const shareStatus=document.getElementById('shareStatus');
+function setShareStatus(message){
+  if(shareStatus) shareStatus.textContent=message;
+}
+async function copyShareLink(url){
+  try {
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(url);
+    } else {
+      const field=document.createElement('textarea');
+      field.value=url; field.setAttribute('readonly','');
+      field.style.position='fixed'; field.style.left='-9999px';
+      document.body.appendChild(field); field.select();
+      const copied=document.execCommand('copy'); field.remove();
+      if(!copied) throw new Error('Copia non disponibile');
+    }
+    setShareStatus('Collegamento copiato negli appunti.');
+    shareButton.textContent='Collegamento copiato!';
+    setTimeout(()=>{shareButton.textContent='Condividi questa classe';},2500);
+  } catch(error) {
+    window.prompt('Copia questo collegamento:',url);
+    setShareStatus('Se non è stato copiato automaticamente, copia il collegamento dalla finestra.');
+  }
+}
+if(shareButton) shareButton.addEventListener('click',async()=>{
+  // In locale il link sarebbe un file:// o localhost, quindi non sarebbe accessibile ai compagni.
+  const localHost=['localhost','127.0.0.1','::1'].includes(location.hostname);
+  if(location.protocol==='file:' || localHost){
+    setShareStatus('La condivisione sarà disponibile dopo la pubblicazione del sito su un indirizzo HTTPS (GitHub Pages o Netlify).');
+    return;
+  }
+  const url=new URL('orari.html',location.href);
+  url.searchParams.set('classe',classSelect.value);
+  const link=url.href;
+  const payload={title:`Orario ${classSelect.value} · Marconi`,text:`Consulta l'orario della classe ${classSelect.value}:`,url:link};
+  if(navigator.share && window.isSecureContext){
+    try { await navigator.share(payload); setShareStatus('Collegamento condiviso.'); return; }
+    catch(error) { if(error && error.name==='AbortError') return; }
+  }
+  await copyShareLink(link);
+});
+const printButton=document.getElementById('printTimetable');if(printButton)printButton.addEventListener('click',()=>window.print());

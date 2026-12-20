@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e"><meta name="description" content="Orario del corso serale dell'Istituto Marconi di Verona.">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <title>Docenti e materie · Orario Marconi</title>
+</head><body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Orario Marconi, pagina iniziale"><img src="icons/icon.svg" alt="Logo Orario Marconi"><span><span class="brand-name">ORARIO MARCONI</span><span class="brand-sub">CORSO SERALE · VERONA</span></span></a>
+  <button id="installBtn" class="install-btn" hidden type="button">Installa app</button>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Apri il menu">☰</button>
+  <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
+    <a href="index.html">Home</a><a href="orari.html">Orari</a><a href="docenti.html">Docenti e materie</a><a href="informazioni.html">Informazioni</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="page-intro"><p class="eyebrow">INFORMAZIONI DIDATTICHE</p><h1>Docenti e materie</h1><p class="muted">Riepilogo ricavato dagli orari attualmente inseriti. Seleziona una classe per consultare le presenze dei docenti.</p></section>
+  <section class="panel teacher-panel">
+    <h2>Consulta l'orario di un docente</h2>
+    <p class="muted small">Scegli una classe e poi seleziona il docente: vedrai tutte le sue lezioni nei diversi giorni della settimana.</p>
+    <div class="teacher-filters">
+      <div class="teacher-field"><label for="teacherClass">Classe</label><select id="teacherClass"><option value="TUTTE">Tutte le classi</option><option value="3SI">3SI</option><option value="4SI">4SI</option><option value="5SI">5SI</option></select></div>
+      <div class="teacher-field"><label for="teacherSelect">Docente</label><select id="teacherSelect" disabled><option value="">Prima scegli un docente</option></select></div>
+    </div>
+    <div id="teacherSummary" class="table-wrap" aria-live="polite"><p class="empty">Seleziona un docente per visualizzare il suo orario.</p></div>
+  </section>
+  <section class="panel info-panel"><h2>Materie presenti negli orari</h2><ul><li>Le materie sono indicate con le sigle riportate nell'orario.</li><li>La dicitura LAB identifica le attività di laboratorio.</li><li>La voce ITP indica il docente tecnico-pratico, quando specificato.</li></ul></section>
+  <p class="notice">I nominativi e le lezioni sono riportati esclusivamente per facilitare la consultazione dell'orario. Per eventuali variazioni fanno fede le comunicazioni ufficiali dell'istituto.</p>
+</main>
+<footer class="site-footer"><p><strong>Orario Marconi · Corso serale</strong> — progetto web didattico e informativo.</p><p>Ultimo aggiornamento del sito: <time id="footerDate"></time></p><p>© <span id="copyrightYear"></span> Orario Marconi. Tutti i diritti riservati.</p><p class="small">Gli orari sono da verificare sempre con le comunicazioni ufficiali dell'Istituto.</p></footer><script src="orari/2026-2027.js"></script><script src="site.js"></script><script src="docenti.js"></script></body></html>

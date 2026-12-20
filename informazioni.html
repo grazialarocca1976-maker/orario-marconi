@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e"><meta name="description" content="Orario del corso serale dell'Istituto Marconi di Verona.">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <title>Informazioni · Orario Marconi</title>
+</head><body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Orario Marconi, pagina iniziale"><img src="icons/icon.svg" alt="Logo Orario Marconi"><span><span class="brand-name">ORARIO MARCONI</span><span class="brand-sub">CORSO SERALE · VERONA</span></span></a>
+  <button id="installBtn" class="install-btn" hidden type="button">Installa app</button>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Apri il menu">☰</button>
+  <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
+    <a href="index.html">Home</a><a href="orari.html">Orari</a><a href="docenti.html">Docenti e materie</a><a href="informazioni.html">Informazioni</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="page-intro"><p class="eyebrow">IL PROGETTO</p><h1>Informazioni</h1><p class="muted">Una guida rapida alle funzioni del sito e al suo utilizzo.</p></section>
+  <section class="panel about-layout"><img class="about-logo" src="icons/icon.svg" alt="Logo grafico Orario Marconi"><div><h2>Orario Marconi</h2><p>Questo progetto nasce per rendere più semplice la consultazione dell'orario del corso serale. Il sito è pensato per essere utilizzato da computer, tablet e smartphone.</p></div></section>
+  <section class="panel info-panel"><h2>Come consultare l'orario</h2><ol><li>Apri la pagina <a href="orari.html">Orari</a>.</li><li>Seleziona la tua classe: 3SI, 4SI o 5SI.</li><li>Scegli il giorno della settimana.</li><li>Per consultare le lezioni di un insegnante, apri la pagina <a href="docenti.html">Docenti e materie</a> e seleziona la classe e il docente.</li><li>Se necessario, condividi il collegamento o stampa la pagina in PDF.</li></ol></section>
+  <section class="panel info-panel"><h2>Funzioni principali</h2><ul><li>Consultazione per classe e giorno.</li><li>Indicazione della lezione in corso, quando disponibile.</li><li>Consultazione dell’orario dei docenti nella pagina dedicata.</li><li>Condivisione del collegamento alla classe selezionata.</li><li>Installazione come applicazione sui dispositivi compatibili.</li><li>Consultazione offline di base dopo il primo caricamento, nei limiti della cache disponibile.</li></ul></section>
+  <section class="panel info-panel"><h2>Installare l'applicazione</h2><p>Da un browser compatibile puoi utilizzare il comando di installazione o aggiungere il sito alla schermata iniziale del dispositivo. La disponibilità della funzione dipende dal browser e dal sistema operativo.</p><p>Per tornare alla consultazione: <a href="orari.html">apri gli orari delle classi</a>.</p></section>
+  <section class="notice"><strong>Avvertenza:</strong> questo sito è un progetto web didattico e non sostituisce le comunicazioni ufficiali dell'Istituto Marconi.</section>
+</main>
+<footer class="site-footer"><p><strong>Orario Marconi · Corso serale</strong> — progetto web didattico e informativo.</p><p>Ultimo aggiornamento del sito: <time id="footerDate"></time></p><p>© <span id="copyrightYear"></span> Orario Marconi. Tutti i diritti riservati.</p><p class="small">Gli orari sono da verificare sempre con le comunicazioni ufficiali dell'Istituto.</p></footer><script src="site.js"></script></body></html>

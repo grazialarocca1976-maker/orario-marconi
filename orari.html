@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e"><meta name="description" content="Orario del corso serale dell'Istituto Marconi di Verona.">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <title>Orari · Orario Marconi</title>
+</head><body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Orario Marconi, pagina iniziale"><img src="icons/icon.svg" alt="Logo Orario Marconi"><span><span class="brand-name">ORARIO MARCONI</span><span class="brand-sub">CORSO SERALE · VERONA</span></span></a>
+  <button id="installBtn" class="install-btn" hidden type="button">Installa app</button>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Apri il menu">☰</button>
+  <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
+    <a href="index.html">Home</a><a href="orari.html">Orari</a><a href="docenti.html">Docenti e materie</a><a href="informazioni.html">Informazioni</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="page-intro"><p class="eyebrow">CONSULTAZIONE</p><h1>Orario delle lezioni</h1><p class="muted">Scegli la classe e il giorno per visualizzare il programma settimanale.</p></section>
+  <section class="panel controls"><label for="classSelect">Classe</label><select id="classSelect"><option value="3SI">3SI</option><option value="4SI">4SI</option><option value="5SI">5SI</option></select><div class="day-tabs" id="dayTabs" aria-label="Giorno della settimana"></div></section>
+  <section id="currentPanel" class="current-panel"><div class="current-top"><span class="live-dot"></span><span id="currentLabel">ORARIO DEL GIORNO</span><span id="clock"></span></div><div id="currentContent" class="current-content"></div></section>
+  <section class="section-heading"><div><p class="eyebrow">PROGRAMMA SETTIMANALE</p><h2 id="dayTitle">Lunedì</h2></div><span id="yearLabel" class="year-pill"></span></section>
+  <section id="timetable" class="timetable" aria-live="polite"></section>
+  <p class="share-row"><button class="secondary-btn" id="shareTimetable" type="button">Condividi questa classe</button><button class="secondary-btn" id="printTimetable" type="button">Stampa / salva in PDF</button></p><p id="shareStatus" class="small muted" role="status" aria-live="polite"></p>
+</main>
+<footer class="site-footer"><p><strong>Orario Marconi · Corso serale</strong> — progetto web didattico e informativo.</p><p>Ultimo aggiornamento del sito: <time id="footerDate"></time></p><p>© <span id="copyrightYear"></span> Orario Marconi. Tutti i diritti riservati.</p><p class="small">Gli orari sono da verificare sempre con le comunicazioni ufficiali dell'Istituto.</p></footer><script src="orari/2026-2027.js"></script><script src="site.js"></script><script src="app.js"></script></body></html>

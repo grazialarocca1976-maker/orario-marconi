@@ -1,60 +1,31 @@
 <!doctype html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142d4e">
-  <meta name="description" content="Orario delle classi del corso serale dell'Istituto Marconi.">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <title>Orario Marconi · Serale</title>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand-mark">M</div>
-    <div><div class="brand-name">ORARIO MARCONI</div><div class="brand-sub">CORSO SERALE</div></div>
-    <button id="installBtn" class="install-btn" hidden>Installa app</button>
-  </header>
-
-  <main class="container">
-    <section class="intro">
-      <p class="eyebrow">ISTITUTO MARCONI · VERONA</p>
-      <h1>Il tuo orario,<br><span>sempre a portata di mano.</span></h1>
-      <p class="muted">Consulta le lezioni, i docenti e l'ora in corso.</p>
-    </section>
-
-    <section class="panel controls">
-      <label for="classSelect">Classe</label>
-      <select id="classSelect">
-        <option value="3SI">3SI</option>
-        <option value="4SI">4SI</option>
-        <option value="5SI">5SI</option>
-      </select>
-      <div class="day-tabs" id="dayTabs" aria-label="Giorno della settimana"></div>
-    </section>
-
-    <section id="currentPanel" class="current-panel">
-      <div class="current-top"><span class="live-dot"></span><span id="currentLabel">ORARIO DEL GIORNO</span><span id="clock"></span></div>
-      <div id="currentContent" class="current-content"></div>
-    </section>
-
-    <section class="section-heading">
-      <div><p class="eyebrow">PROGRAMMA SETTIMANALE</p><h2 id="dayTitle">Lunedì</h2></div>
-      <span id="yearLabel" class="year-pill"></span>
-    </section>
-    <section id="timetable" class="timetable"></section>
-
-    <section class="panel search-panel">
-      <div><p class="eyebrow">CERCA NELLE LEZIONI</p><h2>Trova un docente</h2></div>
-      <label class="sr-only" for="teacherSearch">Nome docente</label>
-      <input id="teacherSearch" type="search" placeholder="Scrivi il cognome o il nome…">
-      <div id="teacherResults" class="teacher-results"><p class="muted small">Cerca un docente per vedere giorni e ore in cui insegna nella classe selezionata.</p></div>
-    </section>
-
-    <footer><p>Orario del corso serale · Dati riferiti all'anno scolastico indicato.</p><p class="small muted">Verifica sempre eventuali comunicazioni ufficiali della scuola.</p></footer>
-  </main>
-  <script src="orari/2026-2027.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e"><meta name="description" content="Orario del corso serale dell'Istituto Marconi di Verona.">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <title>Home · Orario Marconi</title>
+</head><body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Orario Marconi, pagina iniziale"><img src="icons/icon.svg" alt="Logo Orario Marconi"><span><span class="brand-name">ORARIO MARCONI</span><span class="brand-sub">CORSO SERALE · VERONA</span></span></a>
+  <button id="installBtn" class="install-btn" hidden type="button">Installa app</button>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Apri il menu">☰</button>
+  <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
+    <a href="index.html">Home</a><a href="orari.html">Orari</a><a href="docenti.html">Docenti e materie</a><a href="informazioni.html">Informazioni</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero panel hero-home">
+    <p class="eyebrow">ISTITUTO MARCONI · VERONA</p>
+    <h1>L'orario del corso serale,<br><span>semplice da consultare.</span></h1>
+    <p class="lead">Un punto di riferimento per trovare rapidamente lezioni, giorni, materie e docenti delle classi del corso serale.</p>
+    <div class="home-actions"><label for="homeClass">Scegli la tua classe</label><select id="homeClass"><option>3SI</option><option>4SI</option><option>5SI</option></select><a class="primary-link" id="openTimetable" href="orari.html">Consulta l'orario →</a></div>
+  </section>
+  <section class="feature-grid" aria-label="Funzioni del sito">
+    <article class="feature-card"><span class="feature-icon">▦</span><h2>Orario settimanale</h2><p>Consulta le lezioni per classe e giorno, con orari di inizio e fine.</p><a href="orari.html">Vai agli orari</a></article>
+    <article class="feature-card"><span class="feature-icon">⌕</span><h2>Docenti e materie</h2><p>Trova in quali giorni e fasce orarie compare un docente.</p><a href="docenti.html">Consulta l'elenco</a></article>
+    <article class="feature-card"><span class="feature-icon">ⓘ</span><h2>Come si usa</h2><p>Scopri le funzioni disponibili e come aggiungere il sito alla schermata iniziale.</p><a href="informazioni.html">Leggi le informazioni</a></article>
+  </section>
+  <section class="notice"><strong>Nota sull'orario:</strong> la classe 5SI è selezionabile, ma i dati non sono ancora disponibili in questa versione. Le informazioni pubblicate devono essere confrontate con gli avvisi ufficiali della scuola.</section>
+</main>
+<footer class="site-footer"><p><strong>Orario Marconi · Corso serale</strong> — progetto web didattico e informativo.</p><p>Ultimo aggiornamento del sito: <time id="footerDate"></time></p><p>© <span id="copyrightYear"></span> Orario Marconi. Tutti i diritti riservati.</p><p class="small">Gli orari sono da verificare sempre con le comunicazioni ufficiali dell'Istituto.</p></footer><script src="site.js"></script></body></html>
